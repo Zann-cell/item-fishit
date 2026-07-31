@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Roblox - Fish It & Map Lainnya</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+  body{background:#0f172a;color:#fff}
+  header{background:#1e293b;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+  header h1{font-size:20px;color:#38bdf8}
+  .cart-btn{background:#38bdf8;border:none;padding:8px 14px;border-radius:8px;color:#000;font-weight:bold;cursor:pointer}
+  .container{max-width:1100px;margin:20px auto;padding:0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:#1e293b;border-radius:12px;padding:14px;transition:.2s}
+  .card:hover{transform:translateY(-4px)}
+  .card img{width:100%;height:160px;object-fit:cover;border-radius:8px;background:#334155}
+  .card h3{margin:10px 0 6px;font-size:16px}
+  .price{color:#22c55e;font-weight:bold;margin-bottom:8px}
+  .btn{background:#38bdf8;color:#000;border:none;padding:8px 12px;border-radius:8px;width:100%;cursor:pointer;font-weight:bold}
+  .cart{position:fixed;right:-400px;top:0;width:350px;height:100%;background:#1e293b;box-shadow:-2px 0 10px rgba(0,0,0,.5);transition:.3s;padding:20px;z-index:99}
+  .cart.active{right:0}
+  .cart h2{margin-bottom:12px;color:#38bdf8}
+  .cart-item{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px}
+  .checkout{background:#22c55e;width:100%;padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .close-cart{float:right;background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+  footer{text-align:center;padding:20px;color:#94a3b8;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ROBLOX STORE</h1>
+  <button class="cart-btn" onclick="toggleCart()">Keranjang (<span id="cart-count">0</span>)</button>
+</header>
+
+<div class="container">
+  <h2 style="margin-bottom:16px">Item Fish It & Map Roblox</h2>
+  <div class="grid" id="product-grid"></div>
+</div>
+
+<div class="cart" id="cart">
+  <button class="close-cart" onclick="toggleCart()">×</button>
+  <h2>Keranjang</h2>
+  <div id="cart-items"></div>
+  <p><b>Total: Rp<span id="total">0</span></b></p>
+  <button class="checkout" onclick="checkout()">Checkout via WhatsApp</button>
+</div>
+
+<footer>© 2026 Roblox Store. Bukan afiliasi resmi Roblox.</footer>
+
+<script>
+const products = [
+  {id:1, name:"Fish It - Rod Mythic Kraken", price:50000, img:"https://placehold.co/300x200/1e293b/38bdf8?text=Kraken+Rod"},
+  {id:2, name:"Fish It - 100.000 Coins", price:25000, img:"https://placehold.co/300x200/1e293b/38bdf8?text=100K+Coins"},
+  {id:3, name:"Fish It - Bait Legendary Pack", price:35000, img:"https://placehold.co/300x200/1e293b/38bdf8?text=Bait+Pack"},
+  {id:4, name:"Blox Fruits - Perm Dark", price:120000, img:"https://placehold.co/300x200/1e293b/38bdf8?text=Dark+Fruit"},
+  {id:5, name:"Grow a Garden - Seed Pack", price:40000, img:"https://placehold.co/300x200/1e293b/38bdf8?text=Seed+Pack"},
+  {id:6, name:"Brookhaven - VIP Server 1 Bulan", price:30000, img:"https://placehold.co/300x200/1e293b/38bdf8?text=VIP+Server"}
+];
+
+let cart = [];
+
+function renderProducts(){
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="card">
+      <img src="${p.img}" alt="${p.name}">
+      <h3>${p.name}</h3>
+      <div class="price">Rp${p.price.toLocaleString('id-ID')}</div>
+      <button class="btn" onclick="addToCart(${p.id})">+ Tambah Keranjang</button>
+    </div>
+  `).join('');
+}
+
+function addToCart(id){
+  const item = products.find(p=>p.id===id);
+  cart.push(item);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById('cart-count').innerText = cart.length;
+  const cartItems = document.getElementById('cart-items');
+  cartItems.innerHTML = cart.map((c,i)=>`
+    <div class="cart-item">
+      <span>${c.name}</span>
+      <span>Rp${c.price.toLocaleString('id-ID')}</span>
+    </div>
+  `).join('');
+  const total = cart.reduce((a,b)=>a+b.price,0);
+  document.getElementById('total').innerText = total.toLocaleString('id-ID');
+}
+
+function toggleCart(){
+  document.getElementById('cart').classList.toggle('active');
+}
+
+function checkout(){
+  if(cart.length===0){alert('Keranjang kosong!');return}
+  const total = cart.reduce((a,b)=>a+b.price,0);
+  const list = cart.map(c=>`- ${c.name}`).join('%0A');
+  const wa = `https://wa.me/6283124433110?text=Halo%20mau%20order:%0A${list}%0ATotal:%20Rp${total.toLocaleString('id-ID')}`;
+  window.open(wa,'_blank');
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
